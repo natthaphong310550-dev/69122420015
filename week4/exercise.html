@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grid layout exercise</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+    <style>
+      body {
+        background-color: #f5f7fb;
+      }
+
+      .page-shell {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+
+      .page-header {
+        margin-bottom: 1.5rem;
+      }
+
+      .page-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      .panel.profile-panel {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: stretch;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .page-grid > .panel:not(.profile-panel) {
+        grid-column: 2;
+      }
+
+      .panel {
+        padding: 1.5rem;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 0.75rem;
+      }
+
+      .profile-panel img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        object-fit: cover;
+      }
+
+      .upload-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .upload-grid .mb-3 {
+        margin-bottom: 0 !important;
+      }
+
+      @media (max-width: 700px) {
+        .page-grid,
+        .upload-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-panel {
+          grid-column: 1;
+          grid-row: 1;
+        }
+
+        .page-grid > .panel:not(.profile-panel) {
+          grid-column: 1;
+        }
+
+        .page-shell {
+          padding: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <h1 class="h2">You’re not a human, are you?</h1>
+        <fieldset class="d-flex gap-3">
+          <legend class="visually-hidden">Are you human?</legend>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="human" id="humanYes" value="yes" />
+            <label class="form-check-label" for="humanYes">Yes</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="human" id="humanNo" value="no" />
+            <label class="form-check-label" for="humanNo">No</label>
+          </div>
+        </fieldset>
+      </header>
+
+      <form class="page-grid">
+        <section class="panel profile-panel" aria-label="Profile">
+          <img
+            src="http://cs.vru.ac.th/images/tcas/pr-2020-05-14.jpg"
+            alt="Profile"
+          />
+        </section>
+
+        <section class="panel" aria-label="Contact form">
+          <div class="mb-3">
+            <label for="contactEmail" class="form-label">Email address</label>
+            <input
+              type="email"
+              class="form-control"
+              id="contactEmail"
+              placeholder="name@example.com"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Example textarea</label>
+            <textarea class="form-control" id="message" rows="3"></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="accountEmail" class="form-label">Email address</label>
+            <input
+              type="email"
+              class="form-control"
+              id="accountEmail"
+              aria-describedby="emailHelp"
+            />
+            <div id="emailHelp" class="form-text">
+              We'll never share your email with anyone else.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" />
+          </div>
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="exampleCheck1" />
+            <label class="form-check-label" for="exampleCheck1">Check me out</label>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </section>
+
+        <section class="panel upload-grid" aria-label="File uploads">
+          <div class="mb-3">
+            <label for="formFile" class="form-label">Default file input example</label>
+            <input class="form-control" type="file" id="formFile" />
+          </div>
+          <div class="mb-3">
+            <label for="formFileMultiple" class="form-label">Multiple files input example</label>
+            <input class="form-control" type="file" id="formFileMultiple" multiple />
+          </div>
+          <div class="mb-3">
+            <label for="formFileDisabled" class="form-label">Disabled file input example</label>
+            <input class="form-control" type="file" id="formFileDisabled" disabled />
+          </div>
+          <div class="mb-3">
+            <label for="formFileSm" class="form-label">Small file input example</label>
+            <input class="form-control form-control-sm" id="formFileSm" type="file" />
+          </div>
+          <div class="mb-3">
+            <label for="formFileLg" class="form-label">Large file input example</label>
+            <input class="form-control form-control-lg" id="formFileLg" type="file" />
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Floating labels">
+          <div class="form-floating mb-3">
+            <input
+              type="email"
+              class="form-control"
+              id="floatingInput"
+              placeholder="name@example.com"
+            />
+            <label for="floatingInput">Email address</label>
+          </div>
+          <div class="form-floating">
+            <input
+              type="password"
+              class="form-control"
+              id="floatingPassword"
+              placeholder="Password"
+            />
+            <label for="floatingPassword">Password</label>
+          </div>
+        </section>
+      </form>
+    </main>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
+
+
+<form class="row g-3">
+    <div class="col-md-4">
+      <label for="validationDefault01" class="form-label">First name</label>
+      <input type="text" class="form-control" id="validationDefault01" value="Mark" required>
+    </div>
+    <div class="col-md-4">
+      <label for="validationDefault02" class="form-label">Last name</label>
+      <input type="text" class="form-control" id="validationDefault02" value="Otto" required>
+    </div>
+    <div class="col-md-4">
+      <label for="validationDefaultUsername" class="form-label">Username</label>
+      <div class="input-group">
+        <span class="input-group-text" id="inputGroupPrepend2">@</span>
+        <input type="text" class="form-control" id="validationDefaultUsername" required>
+      </div>
+    </div>   
+    ...
+</form>
